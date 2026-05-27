@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Portfolio Showcase</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- TikTok Style Comments Overlay (Only visible in Menu/About page) -->
+    <div id="comments-container" class="comments-container hidden"></div>
+
+    <!-- Login View -->
+    <div id="login-view" class="view active">
+        <div class="glass-card login-card">
+            <h1>Welcome to PortShowcase</h1>
+            <p>กรุณาสร้างบัญชีเพื่อเข้าชม Portfolio</p>
+            
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="nickname">ชื่อเล่น (Nickname)</label>
+                    <input type="text" id="nickname" placeholder="ตัวอย่าง: แม็ก, เสี่ยหนู, พี่จ๋า" required>
+                </div>
+                
+                <div class="input-group">
+                    <label>เลือกมหาวิทยาลัยที่สนใจ</label>
+                    <div class="uni-selection">
+                        <label class="uni-radio kmutt-radio">
+                            <input type="radio" name="university" value="kmutt" required>
+                            <span class="radio-card">
+                                <i class="fa-solid fa-gear"></i> มจธ. (KMUTT)
+                            </span>
+                        </label>
+                        <label class="uni-radio mahidol-radio">
+                            <input type="radio" name="university" value="mahidol">
+                            <span class="radio-card">
+                                <i class="fa-solid fa-staff-snake"></i> มหิดล (Mahidol)
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn primary-btn">Sign In</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- About / Menu View -->
+    <div id="about-view" class="view">
+        <div class="background-layer" id="about-bg"></div>
+        <div class="content-layer">
+            <h1 class="title-glow">เลือกมหาวิทยาลัยที่คุณต้องการชม Portfolio</h1>
+            <p class="subtitle">คลิกที่มหาวิทยาลัยเพื่อดูรายละเอียด</p>
+            
+            <div class="uni-cards-container">
+                <div class="uni-card" onclick="selectUniversity('kmutt')">
+                    <div class="card-image kmutt-img"></div>
+                    <div class="card-content">
+                        <h2>มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี (มจธ.)</h2>
+                        <p>คณะวิศวกรรมศาสตร์</p>
+                    </div>
+                </div>
+
+                <div class="uni-card" onclick="selectUniversity('mahidol')">
+                    <div class="card-image mahidol-img"></div>
+                    <div class="card-content">
+                        <h2>มหาวิทยาลัยมหิดล</h2>
+                        <p>คณะแพทยศาสตร์</p>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn secondary-btn" onclick="logout()" style="margin-top: 2rem;">ออกจากระบบ</button>
+        </div>
+    </div>
+
+    <!-- Portfolio Presentation View -->
+    <div id="portfolio-view" class="view">
+        <div class="background-layer" id="portfolio-bg"></div>
+        
+        <button class="btn back-btn" onclick="goBackToMenu()">
+            <i class="fa-solid fa-arrow-left"></i> กลับไปหน้าเมนู
+        </button>
+
+        <div class="portfolio-container" id="portfolio-slider">
+            <!-- Slides will be injected by JavaScript -->
+        </div>
+        
+        <div class="slider-controls">
+            <button class="nav-btn prev-btn" onclick="prevSlide()"><i class="fa-solid fa-chevron-left"></i></button>
+            <div class="dots-container" id="dots-container"></div>
+            <button class="nav-btn next-btn" onclick="nextSlide()"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+
+        <!-- Floating Elements for Animation -->
+        <div id="floating-elements"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
